@@ -7,20 +7,25 @@ import App from "./App.jsx";
 import AdminLogin from "./admin/AdminLogin.jsx";
 import AdminDashboard from "./admin/AdminDashboard.jsx";
 
-const currentPath = window.location.pathname;
+function Root() {
+  const currentPath = window.location.pathname;
 
-let RootComponent;
+  if (currentPath === "/admin") {
+    return <AdminLogin />;
+  }
 
-if (currentPath === "/admin/dashboard") {
-  RootComponent = AdminDashboard;
-} else if (currentPath === "/admin") {
-  RootComponent = AdminLogin;
-} else {
-  RootComponent = App;
+  if (
+    currentPath === "/admin/dashboard" ||
+    currentPath === "/admin/dashboard/reservations"
+  ) {
+    return <AdminDashboard />;
+  }
+
+  return <App />;
 }
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RootComponent />
+    <Root />
   </StrictMode>
 );
