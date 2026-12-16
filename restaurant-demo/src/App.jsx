@@ -96,7 +96,7 @@ function App() {
       };
 
       const response = await fetch(
-        "http://localhost:8080/api/reservations",
+        "https://nextgen-web-studio.onrender.com/api/reservations",
         {
           method: "POST",
           headers: {
