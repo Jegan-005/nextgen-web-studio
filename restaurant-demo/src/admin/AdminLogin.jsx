@@ -15,7 +15,7 @@ function AdminLogin() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/admin/login",
+        "https://nextgen-web-studio.onrender.com/api/admin/login",
         {
           method: "POST",
           credentials: "include",
@@ -44,7 +44,9 @@ function AdminLogin() {
         <div style={styles.logo}>NG</div>
 
         <h1 style={styles.heading}>Admin Login</h1>
-        <p style={styles.subtitle}>THE URBAN PLATE · MANAGEMENT PORTAL</p>
+        <p style={styles.subtitle}>
+          THE URBAN PLATE · MANAGEMENT PORTAL
+        </p>
 
         <form onSubmit={handleLogin}>
           <label style={styles.label}>Username</label>
@@ -69,7 +71,11 @@ function AdminLogin() {
 
           {error && <p style={styles.error}>{error}</p>}
 
-          <button style={styles.button} type="submit" disabled={loading}>
+          <button
+            style={styles.button}
+            type="submit"
+            disabled={loading}
+          >
             {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>

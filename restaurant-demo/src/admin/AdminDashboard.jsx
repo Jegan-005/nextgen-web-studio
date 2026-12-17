@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import "./AdminDashboard.css";
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://nextgen-web-studio.onrender.com/api";
 
 const STATUSES = ["PENDING", "CONFIRMED", "REJECTED", "COMPLETED"];
 
